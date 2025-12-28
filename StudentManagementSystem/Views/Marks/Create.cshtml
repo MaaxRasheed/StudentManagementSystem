@@ -1,0 +1,61 @@
+﻿@model StudentManagementSystem.Models.Data.Mark
+
+@{
+    ViewData["Title"] = "Create Mark";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form method="post" asp-action="Create" class="form-horizontal">
+    @Html.AntiForgeryToken()
+
+    <!-- Student Dropdown -->
+    <div class="form-group">
+        <label for="StudentId" class="col-sm-2 control-label">Student</label>
+        <div class="col-sm-10">
+            <select id="StudentId" name="StudentId" class="form-control">
+                <option value="">-- Select Student --</option>
+                @foreach (var student in ViewData["Students"] as SelectList)
+                {
+                    <option value="@student.Value">@student.Text</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <!-- Subject Dropdown -->
+    <div class="form-group">
+        <label for="SubjectId" class="col-sm-2 control-label">Subject</label>
+        <div class="col-sm-10">
+            <select id="SubjectId" name="SubjectId" class="form-control">
+                <option value="">-- Select Subject --</option>
+                @foreach (var subject in ViewData["Subjects"] as SelectList)
+                {
+                    <option value="@subject.Value">@subject.Text</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <!-- Marks Obtained -->
+    <div class="form-group">
+        <label for="MarksObtained" class="col-sm-2 control-label">Marks Obtained</label>
+        <div class="col-sm-10">
+            <input type="number" class="form-control" id="MarksObtained" name="MarksObtained" />
+        </div>
+    </div>
+
+    <!-- Total Marks -->
+    <div class="form-group">
+        <label for="TotalMarks" class="col-sm-2 control-label">Total Marks</label>
+        <div class="col-sm-10">
+            <input type="number" class="form-control" id="TotalMarks" name="TotalMarks" />
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="col-sm-10 col-sm-offset-2">
+            <button type="submit" class="btn btn-primary">Create</button>
+        </div>
+    </div>
+</form>

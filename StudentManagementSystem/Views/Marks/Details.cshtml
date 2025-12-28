@@ -1,0 +1,24 @@
+﻿@model StudentManagementSystem.Models.Data.Mark
+
+<h2>Mark Details</h2>
+
+<table class="table">
+    <tr>
+        <th>Student</th>
+        <td>@Model.Student.FullName</td>
+    </tr>
+    <tr>
+        <th>Subject</th>
+        <td>@Model.Subject.Name</td>
+    </tr>
+    <tr>
+        <th>Marks Obtained</th>
+        <td>@Model.MarksObtained</td>
+    </tr>
+    <tr>
+        <th>Total Marks</th>
+        <td>@Model.TotalMarks</td>
+    </tr>
+</table>
+
+<a href="@Url.Action("Index")" class="btn btn-secondary">Back to List</a>

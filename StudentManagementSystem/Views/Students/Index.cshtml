@@ -1,0 +1,42 @@
+﻿@using StudentManagementSystem.Models.Data
+@model IEnumerable<Student>
+
+@{
+    ViewData["Title"] = "Students List";
+}
+
+<div class="container">
+    <h2 class="my-4">Students List</h2>
+
+    <a href="@Url.Action("Create")" class="btn btn-primary mb-3">Add New Student</a>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Gender</th>
+                <th>Date of Birth</th>
+                <th>Class</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var student in Model)
+            {
+                <tr>
+                    <td>@student.FullName</td>
+                    <td>@student.Email</td>
+                    <td>@student.Gender</td>
+                    <td>@student.DateOfBirth.ToString("d")</td>
+                    <td>@student.Class.ClassName</td>
+                    <td>
+                        <a href="@Url.Action("Details", new { id = student.Id })" class="btn btn-info btn-sm">Details</a>
+                        <a href="@Url.Action("Edit", new { id = student.Id })" class="btn btn-warning btn-sm">Edit</a>
+                        <a href="@Url.Action("Delete", new { id = student.Id })" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

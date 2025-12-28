@@ -1,0 +1,30 @@
+﻿@model StudentManagementSystem.Models.Data.Teacher
+
+@{
+    ViewData["Title"] = "Teacher Details";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Teacher Information</h5>
+        <dl class="row">
+            <dt class="col-sm-3">Full Name</dt>
+            <dd class="col-sm-9">@Model.FullName</dd>
+
+            <dt class="col-sm-3">Email</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+
+            <dt class="col-sm-3">Qualification</dt>
+            <dd class="col-sm-9">@Model.Qualification</dd>
+
+            <dt class="col-sm-3">Subject Specialization</dt>
+            <dd class="col-sm-9">@Model.SubjectSpecialization</dd>
+        </dl>
+
+        <a href="@Url.Action("Edit", new { id = Model.Id })" class="btn btn-warning">Edit</a>
+        <a href="@Url.Action("Delete", new { id = Model.Id })" class="btn btn-danger">Delete</a>
+        <a href="@Url.Action("Index")" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>

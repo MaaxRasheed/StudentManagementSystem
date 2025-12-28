@@ -1,0 +1,41 @@
+﻿@using StudentManagementSystem.Models.Data
+@model Student
+
+@{
+    ViewData["Title"] = "Delete Student";
+}
+
+<div class="container">
+    <h2 class="my-4">Delete Student</h2>
+
+    <h3>Are you sure you want to delete the following student?</h3>
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Full Name</th>
+            <td>@Model.FullName</td>
+        </tr>
+        <tr>
+            <th>Email</th>
+            <td>@Model.Email</td>
+        </tr>
+        <tr>
+            <th>Gender</th>
+            <td>@Model.Gender</td>
+        </tr>
+        <tr>
+            <th>Date of Birth</th>
+            <td>@Model.DateOfBirth.ToShortDateString()</td>
+        </tr>
+        <tr>
+            <th>Class</th>
+            <!-- Null check to avoid error if Class is not loaded or is null -->
+            <td>@Model.Class?.ClassName ?? "Class not assigned"</td>
+        </tr>
+    </table>
+
+    <form method="post" asp-action="Delete" asp-route-id="@Model.Id">
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a href="@Url.Action("Index", "Students")" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

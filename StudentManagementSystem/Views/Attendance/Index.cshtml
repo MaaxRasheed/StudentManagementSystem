@@ -1,0 +1,37 @@
+﻿@model IEnumerable<StudentManagementSystem.Models.Data.Attendance>
+
+@{
+    ViewData["Title"] = "Attendance List";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Class</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var attendance in Model)
+        {
+            <tr>
+                <td>@attendance.Student.FullName</td>
+                <td>@attendance.Class.ClassName</td>
+                <td>@attendance.Date.ToString("dd MMM yyyy")</td>
+                <td>@(attendance.IsPresent ? "Present" : "Absent")</td>
+                <td>
+                    <a href="@Url.Action("Details", new { id = attendance.Id })" class="btn btn-info">Details</a>
+                    <a href="@Url.Action("Edit", new { id = attendance.Id })" class="btn btn-warning">Edit</a>
+                    <a href="@Url.Action("Delete", new { id = attendance.Id })" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="@Url.Action("Create")" class="btn btn-primary">Add New Attendance</a>

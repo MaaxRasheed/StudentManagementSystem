@@ -1,0 +1,214 @@
+﻿@model StudentManagementSystem.Models.Data.Class
+@{
+    ViewData["Title"] = "Delete Class";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Class</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+
+        .delete-container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .warning-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #ffebee;
+        }
+
+        .warning-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #c62828 0%, #e53935 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            margin: 0 auto 20px;
+        }
+
+        .warning-header h2 {
+            color: #c62828;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .warning-message {
+            background: #fff3e0;
+            border-left: 4px solid #f57c00;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+            .warning-message i {
+                color: #f57c00;
+                margin-right: 10px;
+            }
+
+        .info-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .info-row {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+            .info-row:last-child {
+                border-bottom: none;
+            }
+
+        .info-label {
+            flex: 0 0 150px;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .info-value {
+            flex: 1;
+            color: #333;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #c62828 0%, #e53935 100%);
+            color: white;
+        }
+
+            .btn-delete:hover {
+                opacity: 0.9;
+            }
+
+        .btn-cancel {
+            background: #e0e0e0;
+            color: #333;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .btn-cancel:hover {
+                background: #d0d0d0;
+                color: #333;
+            }
+
+        .stats-warning {
+            background: #ffebee;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: #c62828;
+        }
+
+            .stats-warning strong {
+                display: block;
+                margin-bottom: 10px;
+            }
+    </style>
+</head>
+<body>
+    <div class="delete-container">
+        <div class="warning-header">
+            <div class="warning-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h2>Delete Class</h2>
+            <p class="text-muted mb-0">Are you sure you want to delete this class?</p>
+        </div>
+
+        <div class="warning-message">
+            <i class="fas fa-info-circle"></i>
+            <strong>Warning:</strong> This action cannot be undone. Deleting this class will remove all associated data.
+        </div>
+
+        @if (Model.Students != null && Model.Students.Any())
+        {
+            <div class="stats-warning">
+                <i class="fas fa-exclamation-circle me-2"></i>
+                <strong>Important Notice:</strong>
+                This class has @Model.Students.Count student(s) enrolled. Please reassign or remove students before deleting this class.
+            </div>
+        }
+
+        <div class="info-section">
+            <h5 class="mb-3"><i class="fas fa-info-circle me-2"></i>Class Information</h5>
+
+            <div class="info-row">
+                <div class="info-label">Class Name:</div>
+                <div class="info-value"><strong>@Model.ClassName</strong></div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">Class Teacher:</div>
+                <div class="info-value">@(Model.Teacher?.FullName ?? "Not Assigned")</div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">Total Students:</div>
+                <div class="info-value">@(Model.Students?.Count ?? 0)</div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">Total Subjects:</div>
+                <div class="info-value">@(Model.Subjects?.Count ?? 0)</div>
+            </div>
+        </div>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="action-buttons">
+                <button type="submit" class="btn-action btn-delete">
+                    <i class="fas fa-trash me-2"></i>Yes, Delete Class
+                </button>
+                <a asp-action="Index" class="btn-action btn-cancel">
+                    <i class="fas fa-times me-2"></i>Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

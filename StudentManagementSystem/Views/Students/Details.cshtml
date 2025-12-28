@@ -1,0 +1,37 @@
+﻿@using StudentManagementSystem.Models.Data
+@model Student
+
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<div class="container">
+    <h2 class="my-4">Student Details</h2>
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Full Name</th>
+            <td>@Model.FullName</td>
+        </tr>
+        <tr>
+            <th>Email</th>
+            <td>@Model.Email</td>
+        </tr>
+        <tr>
+            <th>Gender</th>
+            <td>@Model.Gender</td>
+        </tr>
+        <tr>
+            <th>Date of Birth</th>
+            <td>@Model.DateOfBirth.ToShortDateString()</td>
+        </tr>
+        <tr>
+            <th>Class</th>
+            <!-- Null check to avoid error if Class is not loaded or is null -->
+            <td>@Model.Class?.ClassName ?? "Class not assigned"</td>
+        </tr>
+    </table>
+
+    <!-- Back Button -->
+    <a class="btn btn-secondary mt-3" href="@Url.Action("Index", "Students")">Back to List</a>
+</div>

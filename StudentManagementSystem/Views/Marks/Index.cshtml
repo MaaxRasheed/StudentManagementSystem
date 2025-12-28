@@ -1,0 +1,33 @@
+﻿@model IEnumerable<StudentManagementSystem.Models.Data.Mark>
+
+<h2>Marks List</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Subject</th>
+            <th>Marks Obtained</th>
+            <th>Total Marks</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var mark in Model)
+        {
+            <tr>
+                <td>@mark.Student.FullName</td>
+                <td>@mark.Subject.Name</td>
+                <td>@mark.MarksObtained</td>
+                <td>@mark.TotalMarks</td>
+                <td>
+                    <a href="@Url.Action("Details", new { id = mark.Id })" class="btn btn-info">Details</a>
+                    <a href="@Url.Action("Edit", new { id = mark.Id })" class="btn btn-warning">Edit</a>
+                    <a href="@Url.Action("Delete", new { id = mark.Id })" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="@Url.Action("Create")" class="btn btn-primary">Add New Mark</a>
